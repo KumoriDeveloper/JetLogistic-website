@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransLogix — Логистика и грузоперевозки</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader">
+            <div class="truck-icon">
+                <i class="bi bi-truck"></i>
+            </div>
+            <div class="road"></div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="brand-icon"><i class="bi bi-box-seam-fill"></i></span>
+                Trans<span class="accent">Logix</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Услуги</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#advantages">Преимущества</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#geography">География</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Контакты</a>
+                    </li>
+                </ul>
+                <a href="tel:+78001234567" class="btn btn-accent ms-lg-4">
+                    <i class="bi bi-telephone-fill me-2"></i>8 800 123-45-67
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="hero-bg">
+            <div class="grid-pattern"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="moving-lines">
+                <div class="line line-1"></div>
+                <div class="line line-2"></div>
+                <div class="line line-3"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-7">
+                    <div class="hero-content" data-animate="fade-up">
+                        <div class="badge-label">
+                            <span class="pulse"></span>
+                            Надёжный партнёр с 2010 года
+                        </div>
+                        <h1 class="hero-title">
+                            Доставляем грузы<br>
+                            <span class="gradient-text">по всей России</span><br>
+                            быстро и надёжно
+                        </h1>
+                        <p class="hero-subtitle">
+                            Комплексные логистические решения для бизнеса любого масштаба. 
+                            Автомобильные, железнодорожные и мультимодальные перевозки.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#contact" class="btn btn-accent btn-lg">
+                                <span>Рассчитать стоимость</span>
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                            <a href="#services" class="btn btn-outline-light btn-lg">
+                                <span>Наши услуги</span>
+                            </a>
+                        </div>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="15000">0</span>
+                                <span class="stat-label">Доставок в год</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="500">0</span>
+                                <span class="stat-label">Единиц техники</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" data-count="89">0</span>
+                                <span class="stat-label">Регионов России</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="hero-form-wrapper" data-animate="fade-left">
+                        <div class="form-card">
+                            <h3>Быстрый расчёт</h3>
+                            <p>Узнайте стоимость доставки за 2 минуты</p>
+                            <form id="quickCalcForm">
+                                <div class="input-group-custom mb-3">
+                                    <div class="input-icon">
+                                        <i class="bi bi-geo-alt"></i>
+                                    </div>
+                                    <input type="text" class="custom-input" id="cityFrom" placeholder="Город отправления">
+                                </div>
+                                <div class="input-group-custom mb-3">
+                                    <div class="input-icon">
+                                        <i class="bi bi-geo-alt-fill"></i>
+                                    </div>
+                                    <input type="text" class="custom-input" id="cityTo" placeholder="Город назначения">
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-6">
+                                        <div class="input-group-custom">
+                                            <div class="input-icon">
+                                                <i class="bi bi-box"></i>
+                                            </div>
+                                            <input type="number" class="custom-input" id="weight" placeholder="Вес, кг">
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="input-group-custom">
+                                            <div class="input-icon">
+                                                <i class="bi bi-rulers"></i>
+                                            </div>
+                                            <input type="number" class="custom-input" id="volume" placeholder="Объём, м³">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="input-group-custom mb-4">
+                                    <div class="input-icon">
+                                        <i class="bi bi-telephone"></i>
+                                    </div>
+                                    <input type="tel" class="custom-input" id="phone" placeholder="Ваш телефон">
+                                </div>
+                                <button type="submit" class="btn btn-accent btn-lg w-100">
+                                    <span>Рассчитать стоимость</span>
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Листайте вниз</span>
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <div class="section-header text-center" data-animate="fade-up">
+                <span class="section-badge">Услуги</span>
+                <h2 class="section-title">Полный спектр<br><span class="gradient-text">логистических решений</span></h2>
+                <p class="section-subtitle">Выберите подходящий вид перевозки для вашего груза</p>
+            </div>
+            <div class="row g-4 mt-5">
+                <div class="col-lg-4 col-md-6" data-animate="fade-up" data-delay="100">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+                        <div class="service-number">01</div>
+                        <h4>Автоперевозки</h4>
+                        <p>Доставка грузов автотранспортом по России и СНГ. Полная и сборная загрузка, температурный режим.</p>
+                        <ul class="service-features">
+                            <li><i class="bi bi-check2"></i> Доставка от двери до двери</li>
+                            <li><i class="bi bi-check2"></i> Отслеживание в реальном времени</li>
+                            <li><i class="bi bi-check2"></i> Страхование грузов</li>
+                        </ul>
+                        <a href="#contact" class="service-link">
+                            Подробнее <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-animate="fade-up" data-delay="200">
+                    <div class="service-card featured">
+                        <div class="featured-badge">Популярное</div>
+                        <div class="service-icon">
+                            <i class="bi bi-train-front"></i>
+                        </div>
+                        <div class="service-number">02</div>
+                        <h4>ЖД перевозки</h4>
+                        <p>Железнодорожные перевозки контейнерных и вагонных партий. Оптимально для крупных грузов.</p>
+                        <ul class="service-features">
+                            <li><i class="bi bi-check2"></i> Контейнерные перевозки</li>
+                            <li><i class="bi bi-check2"></i> Повагонные отправки</li>
+                            <li><i class="bi bi-check2"></i> Экспедирование</li>
+                        </ul>
+                        <a href="#contact" class="service-link">
+                            Подробнее <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-animate="fade-up" data-delay="300">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-airplane"></i>
+                        </div>
+                        <div class="service-number">03</div>
+                        <h4>Авиаперевозки</h4>
+                        <p>Срочная доставка авиатранспортом. Идеально для ценных и срочных грузов.</p>
+                        <ul class="service-features">
+                            <li><i class="bi bi-check2"></i> Экспресс-доставка</li>
+                            <li><i class="bi bi-check2"></i> Чартерные рейсы</li>
+                            <li><i class="bi bi-check2"></i> Международные направления</li>
+                        </ul>
+                        <a href="#contact" class="service-link">
+                            Подробнее <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-animate="fade-up" data-delay="400">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-water"></i>
+                        </div>
+                        <div class="service-number">04</div>
+                        <h4>Морские перевозки</h4>
+                        <p>Контейнерные перевозки морским транспортом. Экономичное решение для международных грузов.</p>
+                        <ul class="service-features">
+                            <li><i class="bi bi-check2"></i> FCL/LCL отправки</li>
+                            <li><i class="bi bi-check2"></i> Мультимодальные маршруты</li>
+                            <li><i class="bi bi-check2"></i> Таможенное оформление</li>
+                        </ul>
+                        <a href="#contact" class="service-link">
+                            Подробнее <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-animate="fade-up" data-delay="500">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-building"></i>
+                        </div>
+                        <div class="service-number">05</div>
+                        <h4>Складская логистика</h4>
+                        <p>Ответственное хранение, обработка и комплектация грузов на собственных складах.</p>
+                        <ul class="service-features">
+                            <li><i class="bi bi-check2"></i> Склады класса А</li>
+                            <li><i class="bi bi-check2"></i> WMS система</li>
+                            <li><i class="bi bi-check2"></i> Кросс-докинг</li>
+                        </ul>
+                        <a href="#contact" class="service-link">
+                            Подробнее <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-animate="fade-up" data-delay="600">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-globe2"></i>
+                        </div>
+                        <div class="service-number">06</div>
+                        <h4>Международная логистика</h4>
+                        <p>Комплексные решения для импорта и экспорта. ВЭД под ключ.</p>
+                        <ul class="service-features">
+                            <li><i class="bi bi-check2"></i> Таможенное оформление</li>
+                            <li><i class="bi bi-check2"></i> Сертификация</li>
+                            <li><i class="bi bi-check2"></i> Консолидация грузов</li>
+                        </ul>
+                        <a href="#contact" class="service-link">
+                            Подробнее <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-bg">
+            <div class="pattern-dots"></div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-animate="fade-right">
+                    <div class="about-image-wrapper">
+                        <div class="image-frame">
+                            <div class="frame-accent"></div>
+                            <div class="image-placeholder">
+                                <i class="bi bi-truck"></i>
+                                <div class="placeholder-text">TransLogix</div>
+                            </div>
+                        </div>
+                        <div class="floating-card card-1">
+                            <div class="card-icon"><i class="bi bi-shield-check"></i></div>
+                            <div class="card-text">
+                                <strong>100%</strong>
+                                <span>Сохранность грузов</span>
+                            </div>
+                        </div>
+                        <div class="floating-card card-2">
+                            <div class="card-icon"><i class="bi bi-clock-history"></i></div>
+                            <div class="card-text">
+                                <strong>24/7</strong>
+                                <span>Поддержка клиентов</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-animate="fade-left">
+                    <div class="about-content">
+                        <span class="section-badge">О компании</span>
+                        <h2 class="section-title">Более 14 лет<br><span class="gradient-text">безупречной работы</span></h2>
+                        <p class="about-text">
+                            TransLogix — федеральный логистический оператор полного цикла. 
+                            Мы предоставляем комплексные услуги по перевозке и хранению грузов, 
+                            помогая бизнесу развиваться без границ.
+                        </p>
+                        <p class="about-text">
+                            Наша команда — это более 1000 профессионалов, объединённых общей целью: 
+                            сделать логистику простой, прозрачной и эффективной для каждого клиента.
+                        </p>
+                        <div class="about-features">
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="bi bi-patch-check-fill"></i></div>
+                                <div class="feature-text">
+                                    <strong>Лицензированная деятельность</strong>
+                                    <span>Все необходимые разрешения</span>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+                                <div class="feature-text">
+                                    <strong>Стабильный рост</strong>
+                                    <span>+30% к объёму перевозок ежегодно</span>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon"><i class="bi bi-people-fill"></i></div>
+                                <div class="feature-text">
+                                    <strong>Надёжный партнёр</strong>
+                                    <span>Более 2000 постоянных клиентов</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#contact" class="btn btn-accent btn-lg mt-4">
+                            Связаться с нами
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="advantages-section">
+        <div class="container">
+            <div class="section-header text-center" data-animate="fade-up">
+                <span class="section-badge">Преимущества</span>
+                <h2 class="section-title">Почему выбирают<br><span class="gradient-text">TransLogix</span></h2>
+            </div>
+            <div class="advantages-grid mt-5">
+                <div class="advantage-card" data-animate="fade-up" data-delay="100">
+                    <div class="advantage-icon">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h4>Скорость</h4>
+                    <p>Оптимальные маршруты и собственный автопарк позволяют доставлять грузы в кратчайшие сроки</p>
+                </div>
+                <div class="advantage-card" data-animate="fade-up" data-delay="200">
+                    <div class="advantage-icon">
+                        <i class="bi bi-piggy-bank-fill"></i>
+                    </div>
+                    <h4>Выгодные цены</h4>
+                    <p>Прямые договоры с перевозчиками и консолидация грузов снижают стоимость доставки</p>
+                </div>
+                <div class="advantage-card" data-animate="fade-up" data-delay="300">
+                    <div class="advantage-icon">
+                        <i class="bi bi-shield-fill-check"></i>
+                    </div>
+                    <h4>Безопасность</h4>
+                    <p>Страхование каждого груза, GPS-мониторинг и проверенные водители</p>
+                </div>
+                <div class="advantage-card" data-animate="fade-up" data-delay="400">
+                    <div class="advantage-icon">
+                        <i class="bi bi-geo-alt-fill"></i>
+                    </div>
+                    <h4>Широкая география</h4>
+                    <p>Доставка в любую точку России, страны СНГ и международные направления</p>
+                </div>
+                <div class="advantage-card" data-animate="fade-up" data-delay="500">
+                    <div class="advantage-icon">
+                        <i class="bi bi-headset"></i>
+                    </div>
+                    <h4>Персональный менеджер</h4>
+                    <p>За каждым клиентом закреплён личный менеджер, доступный 24/7</p>
+                </div>
+                <div class="advantage-card" data-animate="fade-up" data-delay="600">
+                    <div class="advantage-icon">
+                        <i class="bi bi-phone-fill"></i>
+                    </div>
+                    <h4>Отслеживание онлайн</h4>
+                    <p>Мобильное приложение и личный кабинет для контроля статуса доставки</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="geography" class="geography-section">
+        <div class="geography-bg">
+            <div class="map-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-5" data-animate="fade-right">
+                    <span class="section-badge">География</span>
+                    <h2 class="section-title">Доставляем<br><span class="gradient-text">по всей стране</span></h2>
+                    <p class="geography-text">
+                        Собственная филиальная сеть и партнёрские отношения 
+                        позволяют нам работать в каждом регионе России.
+                    </p>
+                    <div class="geography-stats">
+                        <div class="geo-stat">
+                            <div class="geo-stat-number" data-count="89">0</div>
+                            <div class="geo-stat-label">Регионов России</div>
+                        </div>
+                        <div class="geo-stat">
+                            <div class="geo-stat-number" data-count="45">0</div>
+                            <div class="geo-stat-label">Собственных филиалов</div>
+                        </div>
+                        <div class="geo-stat">
+                            <div class="geo-stat-number" data-count="12">0</div>
+                            <div class="geo-stat-label">Стран СНГ</div>
+                        </div>
+                    </div>
+                    <div class="main-cities">
+                        <h5>Ключевые хабы:</h5>
+                        <div class="cities-list">
+                            <span class="city-tag"><i class="bi bi-geo-alt"></i> Москва</span>
+                            <span class="city-tag"><i class="bi bi-geo-alt"></i> Санкт-Петербург</span>
+                            <span class="city-tag"><i class="bi bi-geo-alt"></i> Новосибирск</span>
+                            <span class="city-tag"><i class="bi bi-geo-alt"></i> Екатеринбург</span>
+                            <span class="city-tag"><i class="bi bi-geo-alt"></i> Казань</span>
+                            <span class="city-tag"><i class="bi bi-geo-alt"></i> Краснодар</span>
+                            <span class="city-tag"><i class="bi bi-geo-alt"></i> Владивосток</span>
+                            <span class="city-tag"><i class="bi bi-geo-alt"></i> Ростов-на-Дону</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-animate="fade-left">
+                    <div class="map-wrapper">
+                        <div class="russia-map">
+                            <svg viewBox="0 0 800 400" class="map-svg">
+                                <path class="map-outline" d="M50,200 Q100,150 200,180 Q300,120 400,150 Q500,100 600,140 Q700,120 750,180 Q780,250 700,280 Q600,320 500,290 Q400,330 300,300 Q200,320 100,280 Q30,250 50,200 Z"/>
+                                <g class="routes">
+                                    <line class="route route-1" x1="150" y1="220" x2="350" y2="200"/>
+                                    <line class="route route-2" x1="350" y1="200" x2="550" y2="180"/>
+                                    <line class="route route-3" x1="550" y1="180" x2="700" y2="220"/>
+                                    <line class="route route-4" x1="350" y1="200" x2="400" y2="280"/>
+                                </g>
+                                <g class="cities">
+                                    <circle class="city-point pulse-point" cx="150" cy="220" r="8"/>
+                                    <circle class="city-point pulse-point" cx="180" cy="200" r="6"/>
+                                    <circle class="city-point pulse-point" cx="350" cy="200" r="8"/>
+                                    <circle class="city-point pulse-point" cx="400" cy="280" r="6"/>
+                                    <circle class="city-point pulse-point" cx="450" cy="170" r="6"/>
+                                    <circle class="city-point pulse-point" cx="550" cy="180" r="7"/>
+                                    <circle class="city-point pulse-point" cx="650" cy="200" r="6"/>
+                                    <circle class="city-point pulse-point" cx="700" cy="220" r="7"/>
+                                </g>
+                            </svg>
+                            <div class="map-labels">
+                                <span class="map-label" style="left: 15%; top: 50%;">Москва</span>
+                                <span class="map-label" style="left: 18%; top: 35%;">СПб</span>
+                                <span class="map-label" style="left: 40%; top: 42%;">Екатеринбург</span>
+                                <span class="map-label" style="left: 65%; top: 35%;">Новосибирск</span>
+                                <span class="map-label" style="left: 85%; top: 50%;">Владивосток</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header text-center" data-animate="fade-up">
+                <span class="section-badge">Отзывы</span>
+                <h2 class="section-title">Что говорят<br><span class="gradient-text">наши клиенты</span></h2>
+            </div>
+            <div class="testimonials-slider mt-5" data-animate="fade-up">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "Работаем с TransLogix уже 3 года. За это время ни одной задержки, 
+                                ни одной потери. Настоящие профессионалы своего дела!"
+                            </p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                <div class="author-info">
+                                    <strong>Алексей Петров</strong>
+                                    <span>ООО "ТехноСтрой"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "Отличный сервис! Менеджер всегда на связи, груз отслеживается 
+                                в реальном времени. Цены конкурентные. Рекомендую!"
+                            </p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                <div class="author-info">
+                                    <strong>Мария Сидорова</strong>
+                                    <span>ИП Сидорова</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                            <p class="testimonial-text">
+                                "Перешли в TransLogix с другой компании и очень довольны. 
+                                Скорость выше, цены ниже, сервис на высшем уровне."
+                            </p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                <div class="author-info">
+                                    <strong>Дмитрий Козлов</strong>
+                                    <span>АО "МегаМаркет"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-bg">
+            <div class="cta-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="cta-content text-center" data-animate="fade-up">
+                <h2>Готовы начать сотрудничество?</h2>
+                <p>Получите бесплатную консультацию и расчёт стоимости доставки</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-light btn-lg">
+                        <i class="bi bi-envelope-fill me-2"></i>
+                        Оставить заявку
+                    </a>
+                    <a href="tel:+78001234567" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-telephone-fill me-2"></i>
+                        8 800 123-45-67
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5" data-animate="fade-right">
+                    <span class="section-badge">Контакты</span>
+                    <h2 class="section-title">Свяжитесь<br><span class="gradient-text">с нами</span></h2>
+                    <p class="contact-text">
+                        Мы всегда на связи и готовы ответить на любые вопросы 
+                        по логистике и грузоперевозкам.
+                    </p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone-fill"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Телефон</span>
+                                <a href="tel:+78001234567">8 800 123-45-67</a>
+                                <small>Бесплатно по России</small>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope-fill"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Email</span>
+                                <a href="mailto:info@translogix.ru">info@translogix.ru</a>
+                                <small>Ответим в течение часа</small>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-geo-alt-fill"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Адрес</span>
+                                <span>г. Москва, ул. Логистическая, 1</span>
+                                <small>Пн-Пт: 9:00 - 18:00</small>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-chat-dots-fill"></i>
+                            </div>
+                            <div class="contact-details">
+                                <span class="contact-label">Мессенджеры</span>
+                                <div class="social-links">
+                                    <a href="#" class="social-link"><i class="bi bi-telegram"></i></a>
+                                    <a href="#" class="social-link"><i class="bi bi-whatsapp"></i></a>
+                                    <a href="#" class="social-link"><i class="bi bi-wechat"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7" data-animate="fade-left">
+                    <div class="contact-form-wrapper">
+                        <h3>Оставить заявку</h3>
+                        <p>Заполните форму и мы свяжемся с вами в ближайшее время</p>
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="contactName" placeholder="Имя" required>
+                                        <label for="contactName">Ваше имя</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="contactCompany" placeholder="Компания">
+                                        <label for="contactCompany">Компания</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control" id="contactPhone" placeholder="Телефон" required>
+                                        <label for="contactPhone">Телефон</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control" id="contactEmail" placeholder="Email">
+                                        <label for="contactEmail">Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <select class="form-select" id="contactService">
+                                            <option value="" selected>Выберите услугу</option>
+                                            <option value="auto">Автоперевозки</option>
+                                            <option value="rail">ЖД перевозки</option>
+                                            <option value="air">Авиаперевозки</option>
+                                            <option value="sea">Морские перевозки</option>
+                                            <option value="warehouse">Складская логистика</option>
+                                            <option value="international">Международная логистика</option>
+                                        </select>
+                                        <label for="contactService">Интересующая услуга</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" id="contactMessage" placeholder="Сообщение" style="height: 120px"></textarea>
+                                        <label for="contactMessage">Опишите ваш запрос</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="privacyCheck" required>
+                                        <label class="form-check-label" for="privacyCheck">
+                                            Согласен на обработку персональных данных
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-accent btn-lg w-100">
+                                        <span>Отправить заявку</span>
+                                        <i class="bi bi-send-fill ms-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="footer-brand">
+                        <a href="#" class="footer-logo">
+                            <span class="brand-icon"><i class="bi bi-box-seam-fill"></i></span>
+                            Trans<span class="accent">Logix</span>
+                        </a>
+                        <p>
+                            Федеральный логистический оператор. 
+                            Комплексные решения по доставке грузов по всей России и миру.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#"><i class="bi bi-telegram"></i></a>
+                            <a href="#"><i class="bi bi-whatsapp"></i></a>
+                            <a href="#"><i class="bi bi-youtube"></i></a>
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Услуги</h5>
+                        <ul>
+                            <li><a href="#">Автоперевозки</a></li>
+                            <li><a href="#">ЖД перевозки</a></li>
+                            <li><a href="#">Авиаперевозки</a></li>
+                            <li><a href="#">Морские перевозки</a></li>
+                            <li><a href="#">Склад</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Компания</h5>
+                        <ul>
+                            <li><a href="#">О нас</a></li>
+                            <li><a href="#">Вакансии</a></li>
+                            <li><a href="#">Новости</a></li>
+                            <li><a href="#">Партнёрам</a></li>
+                            <li><a href="#">Контакты</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <div class="footer-links">
+                        <h5>Поддержка</h5>
+                        <ul>
+                            <li><a href="#">Отследить груз</a></li>
+                            <li><a href="#">Калькулятор</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Документы</a></li>
+                            <li><a href="#">Оплата</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <div class="footer-contact">
+                        <h5>Контакты</h5>
+                        <p><i class="bi bi-telephone-fill"></i> 8 800 123-45-67</p>
+                        <p><i class="bi bi-envelope-fill"></i> info@translogix.ru</p>
+                        <p><i class="bi bi-clock-fill"></i> Пн-Пт: 9:00 - 18:00</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p>&copy; 2024 TransLogix. Все права защищены.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="#">Политика конфиденциальности</a>
+                        <a href="#">Пользовательское соглашение</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body text-center py-5">
+                    <div class="success-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <h3>Заявка отправлена!</h3>
+                    <p>Наш менеджер свяжется с вами в ближайшее время</p>
+                    <button type="button" class="btn btn-accent" data-bs-dismiss="modal">Отлично</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
